@@ -198,6 +198,20 @@ func TestOption_UINerdFonts(t *testing.T) {
 	require.Contains(t, err.Error(), "nerd-fonts expects true/false")
 }
 
+func TestOption_UIReleaseNotes(t *testing.T) {
+	t.Parallel()
+
+	path := filepath.Join(t.TempDir(), "crushrc")
+	jsonBytes, err := LoadShellConfig(t.Context(), path, []byte(`option ui release-notes false`))
+	require.NoError(t, err)
+
+	var result map[string]any
+	require.NoError(t, json.Unmarshal(jsonBytes, &result))
+
+	ui := result["options"].(map[string]any)["tui"].(map[string]any)
+	require.Equal(t, false, ui["release_notes"])
+}
+
 func TestOption_Experimental(t *testing.T) {
 	t.Parallel()
 

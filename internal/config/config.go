@@ -365,6 +365,18 @@ type TUIOptions struct {
 	Mouse       *bool       `json:"mouse,omitempty" jsonschema:"description=Enable terminal mouse capture for selection\\, clicks\\, and scrolling in the TUI. Disable to let the terminal emulator or tmux handle text selection and copy/paste,default=true"`
 	NerdFonts   *bool       `json:"nerd_fonts,omitempty" jsonschema:"description=Override Nerd Font glyph detection for the TUI: true forces glyphs on\\, false forces them off\\, and unset keeps automatic detection"`
 	ExitBanner  ExitBanner  `json:"exit_banner,omitempty" jsonschema:"description=Exit banner style after quitting Crush,enum=default,enum=compact,enum=none,default=default"`
+	// ReleaseNotes controls the "what's new" popup shown on the first start
+	// of a new stable version.
+	ReleaseNotes *bool `json:"release_notes,omitempty" jsonschema:"description=Offer the release notes on the first start of a new stable version of Crush,default=true"`
+	// ReleaseNotesSeen is the last version whose release notes were offered.
+	// Crush keeps it up to date; it is not meant to be set by hand.
+	ReleaseNotesSeen string `json:"release_notes_seen,omitempty" jsonschema:"description=Last Crush version whose release notes were offered. Managed by Crush,example=0.12.3"`
+}
+
+// ShowReleaseNotes reports whether the release notes popup is enabled. The
+// nil receiver and the unset pointer both mean enabled.
+func (t *TUIOptions) ShowReleaseNotes() bool {
+	return t == nil || t.ReleaseNotes == nil || *t.ReleaseNotes
 }
 
 // IsTransparent reports whether the TUI draws a transparent background. The
