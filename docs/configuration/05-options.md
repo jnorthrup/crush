@@ -170,6 +170,7 @@ Option keys are kebab-case in `crushrc` and snake_case under `options` in
 | `option ui nerd-fonts`               | `options.tui.nerd_fonts`                    |
 | `option ui scrollbar`                | `options.tui.scrollbar`                     |
 | `option ui exit-banner`              | `options.tui.exit_banner`                   |
+| `option ui release-notes`            | `options.tui.release_notes`                 |
 | `option ui completions-max-depth`    | `options.tui.completions.max_depth`         |
 | `option ui completions-max-items`    | `options.tui.completions.max_items`         |
 
@@ -398,6 +399,9 @@ Available Keys:
                                 control the post-session banner: default shows
                                 the Crush logo, compact shows only the resume
                                 hint, none hides it entirely
+  release-notes bool            offer the release notes on the first start of
+                                a new stable version (default true); they stay
+                                available under What's New in the commands
   completions-max-depth int     maximum directory depth shown by completions
   completions-max-items int     maximum items returned to completions
 ```
@@ -414,6 +418,7 @@ option ui mouse false
 option ui nerd-fonts false
 option ui scrollbar always
 option ui exit-banner compact
+option ui release-notes false
 option ui completions-max-depth 4
 option ui completions-max-items 200
 ```
@@ -429,6 +434,7 @@ option ui completions-max-items 200
       "nerd_fonts": false,
       "scrollbar": "always",
       "exit_banner": "compact",
+      "release_notes": false,
       "completions": { "max_depth": 4, "max_items": 200 }
     }
   }
